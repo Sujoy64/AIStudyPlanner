@@ -18,75 +18,89 @@ const Home = () => {
   };
 
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-semibold">Welcome, Sujoy 👋</h2>
-      <p className="mt-2 text-gray-600">Get started with your study plan!</p>
+    <div className="min-h-screen bg-[#eeeeee] p-6">
+      <div className="max-w-3xl mx-auto">
+        <div className="bg-white p-4 rounded shadow mb-4">
+          <h2 className="text-2xl font-semibold">Study Planner 📚</h2>
+          <p className="text-gray-600 mt-1">
+            Smart planning based on your strengths & weaknesses
+          </p>
+        </div>
 
-      {/* Add Subject */}
-      <Subjectform setSubjects={setSubjects} />
+        {/* Add Subject */}
+        <Subjectform setSubjects={setSubjects} />
 
-      {/* Subject List */}
-      <div className="mt-6">
-        <h3 className="text-lg font-semibold">Subjects:</h3>
+        {/* Subject List */}
+        <div className="grid gap-3 mt-2">
+          {subjects.map((sub, index) => (
+            <div
+              key={index}
+              className="bg-white shadow p-3 rounded-lg flex justify-between items-center"
+            >
+              <span className="font-medium">{sub.name}</span>
 
-        {subjects.length === 0 ? (
-          <p className="text-gray-500">No subjects added yet</p>
-        ) : (
-          <ul className="mt-2 space-y-2">
-            {subjects.map((sub, index) => (
-              <li key={index} className="bg-gray-100 p-2 rounded">
-                {sub.name} | Difficulty: {sub.difficulty} | Weakness:{" "}
-                {sub.weakness}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+              <span className="text-sm text-gray-500">
+                D: {sub.difficulty} | W: {sub.weakness}
+              </span>
+            </div>
+          ))}
+        </div>
 
-      {/* Inputs */}
-      <div className="mt-6 grid grid-cols-2 gap-4">
-        <input
-          type="number"
-          value={daysLeft}
-          onChange={(e) => setDaysLeft(e.target.value)}
-          className="border p-2"
-          placeholder="Days Left"
-        />
+        {/* Inputs */}
+        <div className="mt-6 bg-white p-4 rounded shadow">
+          <h3 className="text-lg font-semibold mb-3">Plan Settings</h3>
 
-        <input
-          type="number"
-          value={hoursPerDay}
-          onChange={(e) => setHoursPerDay(e.target.value)}
-          className="border p-2"
-          placeholder="Hours per Day"
-        />
-      </div>
+          <div className="grid grid-cols-2 gap-4">
+            <input
+              type="number"
+              value={daysLeft}
+              onChange={(e) => setDaysLeft(e.target.value)}
+              className="border p-2 rounded"
+              placeholder="Days Left"
+            />
 
-      {/* Button */}
-      <div className="flex justify-center align-middle">
-        <button
-          onClick={handleGenerate}
-          className="bg-[#1F6F5F] text-white py-2 px-4 rounded  mt-4 hover:bg-[#6FCF97]"
-        >
-          Generate Plan
-        </button>
-      </div>
-
-      {/* Plan Display */}
-      <div className="mt-6">
-        <h3 className="text-lg font-semibold">Study Plan:</h3>
-
-        {plan.length === 0 ? (
-          <p className="text-gray-500">No plan generated yet</p>
-        ) : (
-          <div className="space-y-2 mt-2">
-            {plan.map((item, index) => (
-              <div key={index} className="bg-green-100 p-2 rounded">
-                {item.name} → {item.hoursPerDay} hrs/day
-              </div>
-            ))}
+            <input
+              type="number"
+              value={hoursPerDay}
+              onChange={(e) => setHoursPerDay(e.target.value)}
+              className="border p-2 rounded"
+              placeholder="Hours per Day"
+            />
           </div>
-        )}
+
+          <button
+            onClick={handleGenerate}
+            className="bg-[#1F6F5F] text-white p-2 rounded w-full mt-4 hover:bg-[#6FCF97]"
+          >
+            Generate Plan
+          </button>
+        </div>
+
+        {/* Plan Display */}
+        <div className="mt-6">
+          <h3 className="text-lg font-semibold">Study Plan:</h3>
+
+          {plan.length === 0 ? (
+            <p className="text-gray-500">No plan generated yet</p>
+          ) : (
+            <div className="grid gap-3 mt-2">
+              {plan.map((item, index) => (
+                <div
+                  key={index}
+                  className="bg-green-50 border-l-4 border-green-500 p-3 rounded"
+                >
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium">{item.name}</span>
+
+                    <span className="text-green-700 font-semibold">
+                      {item.hoursPerDay} hrs/day
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
