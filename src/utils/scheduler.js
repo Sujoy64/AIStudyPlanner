@@ -16,6 +16,7 @@ export function generatePlan(subjects, daysLeft, hoursPerDay) {
     return {
       name: sub.name,
       hoursPerDay: dailyHours.toFixed(2),
+      completed : false,
     };
   });
 
